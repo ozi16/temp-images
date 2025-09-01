@@ -1,0 +1,215 @@
+/* ========== Root Colors (Animal Theme) ========== */
+:root {
+  /* Light */
+  --bg-color: #e8f5e9;
+  /* soft green background */
+  --text-color: #1b4332;
+  /* dark forest green */
+  --text-muted: #4f7755;
+  --navbar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --btn-bg: #2e7d32;
+  /* jungle green */
+  --btn-text: #ffffff;
+  --toggle-bg: #c8e6c9;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+
+  /* Dark */
+  --bg-color-dark: #121212;
+  --text-color-dark: #f5f5f5;
+  --text-muted-dark: #b5b5b5;
+  --navbar-bg-dark: #1f1f1f;
+  --card-bg-dark: #1e1e1e;
+  --toggle-bg-dark: #333;
+  --shadow-color-dark: rgba(0, 0, 0, 0.4);
+}
+
+@media(prefers-color-scheme: dark) {
+  :root {
+    --backgroundColor: var(--bg-color-dark);
+    --textDarkColor: var(--text-color-dark);
+  }
+}
+
+.dark-theme {
+  --bg-color: var(--bg-color-dark);
+  --text-color: var(--text-color-dark);
+}
+
+.loading {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--text-color);
+}
+
+.loading .paw {
+  width: 50px;
+  height: 50px;
+  border: 6px solid var(--btn-bg);
+  border-top: 6px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+/* ========== Global ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg-color) url("https://www.transparenttextures.com/patterns/paw-print.png");
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* body.dark {
+  background: var(--bg-color-dark);
+  color: var(--text-color-dark);
+} */
+
+/* ========== Navbar ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--navbar-bg);
+  box-shadow: 0 2px 5px var(--shadow-color);
+  border-radius: 0 0 20px 20px;
+}
+
+.dark-theme .navbar {
+  background: var(--navbar-bg-dark);
+  box-shadow: 0 2px 5px var(--shadow-color-dark);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.dark-toggle {
+  border: none;
+  background: var(--toggle-bg);
+  border-radius: 50%;
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dark-toggle:hover {
+  transform: rotate(15deg);
+}
+
+.dart-theme .dark-toggle {
+  background: var(--toggle-bg-dark);
+  color: var(--text-color-dark);
+}
+
+/* ========== Hero ========== */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.hero p {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 3px 6px var(--shadow-color);
+}
+
+.dark-theme .search-box {
+  background: var(--card-bg-dark);
+  box-shadow: 0 3px 6px var(--shadow-color-dark);
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  color: inherit;
+}
+
+.search-box button {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  padding: 0 1.5rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background: #1b5e20;
+}
+
+/* ========== Gallery ========== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 12px var(--shadow-color);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+.dark-theme .card {
+  background: var(--card-bg-dark);
+  box-shadow: 0 6px 12px var(--shadow-color-dark);
+}
+
+.image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+
+}
